@@ -36,12 +36,12 @@ An open-source runtime for running, constraining, and evaluating AI coding agent
 - **Engineering**: 4,231 tests passing (100 skipped) across Python 3.10–3.12, a kernel-purity guard, a docs-reference guard, and a vocabulary guard that scans string literals (including multi-line docstrings) so retired design language cannot come back; patch coverage gated at 100% on every change; hash-chain tail checks, real TTY approval/plan transcripts, a real-ConPTY two-turn self-evolution check, and reproducible delivery-failure/rollback tests.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/xianyu-sheng/Xenon/v1.1.0/docs/evidence/component-matrix/img/dashboard-grid.png" alt="Xenon dashboard after two real turns: the read-only turn is marked partial, the diff shows the verified calc.py patch, the execution panel shows the hash chain, the evidence chain is complete" width="820">
+  <img src="https://raw.githubusercontent.com/xianyu-sheng/Xenon/v1.1.1/docs/evidence/component-matrix/img/dashboard-grid.png" alt="Xenon dashboard after two real turns: the read-only turn is marked partial, the diff shows the verified calc.py patch, the execution panel shows the hash chain, the evidence chain is complete" width="820">
 </p>
 <p align="center"><sub>Two real turns through the shipped TypeScript front-end under ConPTY, screenshotted from the live page — not a mockup. Turn 1 (read-only, no test run) is evidence <code>partial</code>; turn 2 (patch + approved pytest) is <code>verified</code> with its delivery commit.</sub></p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/xianyu-sheng/Xenon/v1.1.0/docs/evidence/component-matrix/img/dashboard-tabs.png" alt="The same session below 1400px: the panels collapse into tabs, and the overview shows per-model tokens, latency, cost and cache-hit rate" width="560">
+  <img src="https://raw.githubusercontent.com/xianyu-sheng/Xenon/v1.1.1/docs/evidence/component-matrix/img/dashboard-tabs.png" alt="The same session below 1400px: the panels collapse into tabs, and the overview shows per-model tokens, latency, cost and cache-hit rate" width="820">
 </p>
 <p align="center"><sub>The same session below 1400px — tab layout, with per-model tokens, cost and cache-hit rate from the turn that just ran.</sub></p>
 
@@ -170,12 +170,12 @@ Full validation results: [REAL_WORLD_CASES.md](https://github.com/xianyu-sheng/S
 - **工程**：Python 3.10–3.12 上 4,231 条测试通过（100 跳过）、内核纯度守卫、文档引用守卫，以及一个扫字符串字面量（含跨行 docstring）的词汇守卫，防止退役的设计语言回流；每次改动补丁覆盖率门禁 100%；哈希链尾部校验、真实 TTY 审批/计划记录、真实 ConPTY 的双轮自进化验收，以及可复现的交付失败 / 回滚测试。
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/xianyu-sheng/Xenon/v1.1.0/docs/evidence/component-matrix/img/dashboard-grid.png" alt="两轮真实任务后的 Xenon 面板：只读轮证据为 partial，Diff 显示已验证的 calc.py 补丁，执行过程显示哈希链，证据链完整" width="820">
+  <img src="https://raw.githubusercontent.com/xianyu-sheng/Xenon/v1.1.1/docs/evidence/component-matrix/img/dashboard-grid.png" alt="两轮真实任务后的 Xenon 面板：只读轮证据为 partial，Diff 显示已验证的 calc.py 补丁，执行过程显示哈希链，证据链完整" width="820">
 </p>
 <p align="center"><sub>真实 ConPTY 里跑发布版 TypeScript 前端的两个回合，截自活页面——不是设计稿。第 1 轮只读、没跑测试，证据为 <code>partial</code>；第 2 轮改文件 + 经审批运行 pytest，证据 <code>verified</code>，并带交付 commit。</sub></p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/xianyu-sheng/Xenon/v1.1.0/docs/evidence/component-matrix/img/dashboard-tabs.png" alt="同一会话在 1400px 以下：面板折叠成标签页，总览显示各模型 token、耗时、费用与缓存命中率" width="560">
+  <img src="https://raw.githubusercontent.com/xianyu-sheng/Xenon/v1.1.1/docs/evidence/component-matrix/img/dashboard-tabs.png" alt="同一会话在 1400px 以下：面板折叠成标签页，总览显示各模型 token、耗时、费用与缓存命中率" width="820">
 </p>
 <p align="center"><sub>同一会话在 1400px 以下——标签布局，总览里是刚跑完那一轮的各模型 token、费用与缓存命中率。</sub></p>
 
