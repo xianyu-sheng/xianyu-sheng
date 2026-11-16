@@ -28,11 +28,22 @@ An open-source runtime for running, constraining, and evaluating AI coding agent
 **Why it matters:** Most agent projects prove capability with benchmarks, then ship a different system to users. Xenon goes one step further and makes the *claim of completion* itself an architectural object: a single loop whose only committer is the finalizer, whose claims must bind to receipts, and whose ledger replays byte-for-byte. Everything below was measured on the project's own harness, with protocol and per-run artifacts published.
 
 **Key results:**
+- **v1.1 (2026-11-16)**: the evidence becomes something you *look at*. `xenon --dashboard` serves the **same kernel session** to a token-gated, loopback-only panel set — overview, diff, execution, evidence chain in a four-panel grid (tabs below 1400px); type in either side, approve in either. The release also closes two verification gaps found by running real tasks through the shipped front-end: a turn that names files to read can no longer be reclassified as chat and answered from memory (it runs as a read-only tool turn, and when it did not run what it was asked to run the evidence chip says `partial`, not `verified`), and "先不要改任何文件" no longer opens `file_changed` debt for the file the user asked you not to touch. Nine real-task scenarios through the shipped entry point: **54/54** assertions, wall clock and billed tokens recorded.
 - **v1.0 (2026-11-12)**: the harness now owns *every* turn. The seven isomorphic "engines" are one `LoopRuntime` + phase profiles (`direct` / `plan-execute`; `react` is an alias of `direct`); plain conversation is recorded in the same append-only ledger as tool work. Crash recovery is per call — a `tool_started` without a receipt becomes `outcome=unknown` plus debt and is **never replayed automatically**. Credentials are encrypted at rest (Windows DPAPI, keyring optional), configuration layers user → project → env → CLI, sandbox backends (process / Docker / WSL) are a fail-closed seam, and the TypeScript (Ink) UI ships prebuilt inside the wheel. Xenon also **runs as an MCP server** (`xenon mcp-serve`: run task / read evidence / audit a transcript), verified end-to-end against Claude Code 2.1.319 with the raw handshake published.
 - **SWE-bench_Lite** (deepseek-v4-flash, 120 steps, official harness, blind — no test patch, no test-name hints): three runs average **62.2%** on a frozen 30-instance sample (seed 20260729) and **52.2%** on a zero-overlap held-out sample (seed 20261016). The previous generation (v0.8.5) scores 63.3% and 46.7% on the same two samples — the sign flip between samples showed the original sample carried in-sample tuning, so the held-out number is the one to trust. **Scope:** these runs date from 2026-10-16; the 1.0 kernel has *not* been re-benchmarked yet, and I would rather say so than imply a current score. (Superseded: the v0.8.2 "40.0% instance-level" was a five-engine union; and v0.8.3+ runs before 2026-10 injected test names into the prompt.) Methodology, manifests, per-run results and sha256-checked archives: [EVAL_RESULTS.md](https://github.com/xianyu-sheng/Xenon/blob/main/docs/EVAL_RESULTS.md).
 - **Security hardening (v0.8.5)**: Found and fixed two real sandbox escapes via systematic boundary probing — path fence symlink bypass + runtime binding gap. Each came with POC, validity self-check (revert → must fail), and regression tests, validated end-to-end.
 - **Kernel architecture**: one `LoopRuntime`, one append-only ledger, one set of read-only projections. Capability catalog (read/search/discover/edit/verify/vcs/shell/remote), typed receipts, V0/V1/V2 verification, claim→fact binding, V2 coverage audit, one-shot approvals, MCP per-tool ToolSpecs **in both directions** (client and server), and a finalizer that owns delivery commits with preflight audit/rollback.
-- **Engineering**: 4,080 tests passing (101 skipped) across Python 3.10–3.12, a kernel-purity guard, a docs-reference guard, and a vocabulary guard that scans string literals (including multi-line docstrings) so retired design language cannot come back; patch coverage gated at 100% on every change; hash-chain tail checks, real TTY approval/plan transcripts, a real-ConPTY two-turn self-evolution check, and reproducible delivery-failure/rollback tests.
+- **Engineering**: 4,231 tests passing (100 skipped) across Python 3.10–3.12, a kernel-purity guard, a docs-reference guard, and a vocabulary guard that scans string literals (including multi-line docstrings) so retired design language cannot come back; patch coverage gated at 100% on every change; hash-chain tail checks, real TTY approval/plan transcripts, a real-ConPTY two-turn self-evolution check, and reproducible delivery-failure/rollback tests.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/xianyu-sheng/Xenon/v1.1.0/docs/evidence/component-matrix/img/dashboard-grid.png" alt="Xenon dashboard after two real turns: the read-only turn is marked partial, the diff shows the verified calc.py patch, the execution panel shows the hash chain, the evidence chain is complete" width="820">
+</p>
+<p align="center"><sub>Two real turns through the shipped TypeScript front-end under ConPTY, screenshotted from the live page — not a mockup. Turn 1 (read-only, no test run) is evidence <code>partial</code>; turn 2 (patch + approved pytest) is <code>verified</code> with its delivery commit.</sub></p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/xianyu-sheng/Xenon/v1.1.0/docs/evidence/component-matrix/img/dashboard-tabs.png" alt="The same session below 1400px: the panels collapse into tabs, and the overview shows per-model tokens, latency, cost and cache-hit rate" width="560">
+</p>
+<p align="center"><sub>The same session below 1400px — tab layout, with per-model tokens, cost and cache-hit rate from the turn that just ran.</sub></p>
 
 **Recognition:** featured in [Awesome-MCP-ZH](https://github.com/yzfly/Awesome-MCP-ZH) (MCP clients → verifiable terminal coding agent), [awesome-opensource-ai](https://github.com/alvinreal/awesome-opensource-ai) (Agentic AI & Multi-Agent Systems → Autonomous Coding Agents), [awesome-mcp-lists](https://github.com/collabnix/awesome-mcp-lists) (Collabnix; MCP Clients → Command Line Tools), and [awesome-ai-coding-tools](https://github.com/mahmoudsajjadi/awesome-ai-coding-tools) (CLI coding agents — special thanks to @xianyu-sheng).
 
@@ -90,6 +101,7 @@ Full validation results: [REAL_WORLD_CASES.md](https://github.com/xianyu-sheng/S
 - MCP protocol integration for agent tool ecosystems
 - Benchmark design for agent reliability measurement
 - Kernel-first agent runtimes: event-sourced ledgers, typed receipts, projection-only state
+- Turning evidence into an interface: local, same-session panels driven by read-only query frames
 
 ---
 
@@ -150,11 +162,22 @@ Full validation results: [REAL_WORLD_CASES.md](https://github.com/xianyu-sheng/S
 **为什么重要：** 多数智能体项目用基准测试证明能力，然后交给用户一个不一样的系统。Xenon 再往前一步，把「做完了」这个**断言本身**变成架构对象：单循环、唯一提交者是 finalizer、主张必须绑到回执、账本可逐字节回放。下面的数字均来自项目自己的 harness，协议与逐次产物公开。
 
 **关键结果：**
+- **v1.1（2026-11-16）**：证据从「要读」变成「要看」。`xenon --dashboard` 把**同一个内核会话**交给一组只监听回环地址、带每进程 token 的面板：总览 / Diff / 执行过程 / 证据链，≥1400px 四宫格、以下折叠成标签页；两边都能输入、都能审批。本版还用「真实前端跑真实任务」关掉了两个验证缺口：点名要读的回合不会再被改判成闲聊、凭记忆作答（它走只读工具轮；没做的验证在角标上写 `partial`，不写 `verified`），「先不要改任何文件」也不会再为那个文件开出 `file_changed` 债务。九个真实任务场景全部从发布入口进入：**54/54** 断言通过，墙钟与真实计费一并记录。
 - **v1.0（2026-11-12）**：harness 现在接管**每一轮**。七个同构的「引擎」收敛为一个 `LoopRuntime` + 阶段配置（`direct` / `plan-execute`；`react` 是 `direct` 的别名）；纯对话与工具任务写进同一条只追加账本。崩溃恢复精确到调用——`tool_started` 没有回执就标记为「结果未知」并开债务，**绝不自动重放**。凭证静态加密（Windows DPAPI，可选 keyring），配置按 用户 → 项目 → 环境变量 → CLI 分层，沙箱后端（process / Docker / WSL）是 fail-closed 的 seam，TypeScript（Ink）界面构建产物随 wheel 分发。Xenon 还能**作为 MCP server**运行（`xenon mcp-serve`：跑任务 / 读证据 / 审计记录），并用 Claude Code 2.1.319 做了端到端验证，原始握手记录公开。
 - **SWE-bench_Lite**（deepseek-v4-flash，120 步，官方 harness，盲测 —— 不给测试补丁、不给测试名提示）：在冻结的 30 题样本（seed 20260729）上三次运行平均 **62.2%**，在零重叠的留出样本（seed 20261016）上为 **52.2%**。上一代（v0.8.5）在同一批两个样本上分别是 63.3% 和 46.7% —— 两个样本之间符号翻转，说明原样本带有调参痕迹，因此应采信留出集上的数字。**适用范围：** 这批数据记录于 2026-10-16，1.0 的内核路径**尚未**重跑；宁可写明这一点，也不暗示一个当前分数。（已作废：v0.8.2 的"40.0% instance-level"是五引擎并集；另外 2026-10 之前的部分 v0.8.3+ 运行把测试名注入进了 prompt。）方法、清单、逐次结果与 sha256 校验归档见 [EVAL_RESULTS.md](https://github.com/xianyu-sheng/Xenon/blob/main/docs/EVAL_RESULTS.md)。
 - **安全加固（v0.8.5）**：通过系统化的边界探测，发现并修复了两个真实的沙箱逃逸 —— 路径围栏的符号链接绕过 + 运行时绑定缺口。每个都配了 POC、有效性自检（回滚后必须失败）和回归测试，并做了端到端验证。
 - **内核架构**：一个 `LoopRuntime`、一个只追加账本、一套只读投影。能力目录（read/search/discover/edit/verify/vcs/shell/remote）、类型化回执、V0/V1/V2 三级验证、主张→事实绑定、V2 覆盖审计、一次性审批、MCP 按工具生成的 ToolSpec（**双向**：客户端与服务端），以及一个负责交付提交（含预检审计 / 回滚）的 finalizer。
-- **工程**：Python 3.10–3.12 上 4,080 条测试通过（101 跳过）、内核纯度守卫、文档引用守卫，以及一个扫字符串字面量（含跨行 docstring）的词汇守卫，防止退役的设计语言回流；每次改动补丁覆盖率门禁 100%；哈希链尾部校验、真实 TTY 审批/计划记录、真实 ConPTY 的双轮自进化验收，以及可复现的交付失败 / 回滚测试。
+- **工程**：Python 3.10–3.12 上 4,231 条测试通过（100 跳过）、内核纯度守卫、文档引用守卫，以及一个扫字符串字面量（含跨行 docstring）的词汇守卫，防止退役的设计语言回流；每次改动补丁覆盖率门禁 100%；哈希链尾部校验、真实 TTY 审批/计划记录、真实 ConPTY 的双轮自进化验收，以及可复现的交付失败 / 回滚测试。
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/xianyu-sheng/Xenon/v1.1.0/docs/evidence/component-matrix/img/dashboard-grid.png" alt="两轮真实任务后的 Xenon 面板：只读轮证据为 partial，Diff 显示已验证的 calc.py 补丁，执行过程显示哈希链，证据链完整" width="820">
+</p>
+<p align="center"><sub>真实 ConPTY 里跑发布版 TypeScript 前端的两个回合，截自活页面——不是设计稿。第 1 轮只读、没跑测试，证据为 <code>partial</code>；第 2 轮改文件 + 经审批运行 pytest，证据 <code>verified</code>，并带交付 commit。</sub></p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/xianyu-sheng/Xenon/v1.1.0/docs/evidence/component-matrix/img/dashboard-tabs.png" alt="同一会话在 1400px 以下：面板折叠成标签页，总览显示各模型 token、耗时、费用与缓存命中率" width="560">
+</p>
+<p align="center"><sub>同一会话在 1400px 以下——标签布局，总览里是刚跑完那一轮的各模型 token、费用与缓存命中率。</sub></p>
 
 **收录情况：** 被 [Awesome-MCP-ZH](https://github.com/yzfly/Awesome-MCP-ZH)（MCP 客户端 → 可验证终端编程智能体）、[awesome-opensource-ai](https://github.com/alvinreal/awesome-opensource-ai)（Agentic AI & Multi-Agent Systems → Autonomous Coding Agents）、[awesome-mcp-lists](https://github.com/collabnix/awesome-mcp-lists)（Collabnix；MCP Clients → Command Line Tools）、[awesome-ai-coding-tools](https://github.com/mahmoudsajjadi/awesome-ai-coding-tools)（CLI coding agents —— 特别感谢 @xianyu-sheng）收录。
 
@@ -212,6 +235,7 @@ Full validation results: [REAL_WORLD_CASES.md](https://github.com/xianyu-sheng/S
 - 面向智能体工具生态的 MCP 协议集成
 - 面向智能体可靠性度量的基准设计
 - 内核优先（kernel-first）的智能体运行时：事件溯源账本、类型化回执、仅投影状态
+- 把证据做成界面：本地、同会话、由只读查询帧驱动的面板
 
 ---
 
