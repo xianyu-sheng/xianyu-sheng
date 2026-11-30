@@ -53,6 +53,8 @@ The project demonstrates that **trustworthiness is an architectural property**, 
 
 A code-diagnosis workbench that splits responsibility deliberately: language frontends and deterministic analyzers own source facts; the LLM may only *propose* hypotheses; resolvers and validators decide whether a claim binds back to real operations, types, and control flow. Under-supported conclusions stay `unknown`/`abstained` — they are never promoted to findings.
 
+**Recognition:** listed in [awesome-ai-coding-tools](https://github.com/ai-for-developers/awesome-ai-coding-tools#code-review-and-refactoring) under Code Review and Refactoring, merged via [PR #993](https://github.com/ai-for-developers/awesome-ai-coding-tools/pull/993).
+
 **Real bugs found and verified:**
 - [stunner #89](https://github.com/firefart/stunner/issues/89) — TURN connection leak (confirmed fixed upstream)
 - [qscan #22](https://github.com/qi4L/qscan/issues/22) — SQL database leak on error paths
@@ -186,6 +188,8 @@ Full validation results: [REAL_WORLD_CASES.md](https://github.com/xianyu-sheng/S
 ### [SmartBench](https://github.com/xianyu-sheng/SmartBench) —— 证据约束的代码诊断
 
 一个代码诊断工作台，职责被刻意拆开：语言前端和确定性分析器负责源事实；LLM 只能*提出*假设；解析器和校验器决定一个主张能否绑定回真实的操作、类型和控制流。证据不足的结论保持 `unknown` / `abstained` —— 它们永远不会被升级成"发现"。
+
+**收录情况：** 被 [awesome-ai-coding-tools](https://github.com/ai-for-developers/awesome-ai-coding-tools#code-review-and-refactoring) 的 Code Review and Refactoring 分类收录，对应 [PR #993](https://github.com/ai-for-developers/awesome-ai-coding-tools/pull/993)。
 
 **已发现并验证的真实 bug：**
 - [stunner #89](https://github.com/firefart/stunner/issues/89) —— TURN 连接泄漏（上游已确认修复）
