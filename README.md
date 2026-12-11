@@ -30,6 +30,7 @@ A runtime where *completion itself* is the thing under verification: an append-o
 
 - Found & fixed **two real sandbox escapes** via systematic boundary probing.
 - Runs as an **MCP server**; **4,700+ tests** across Python 3.10–3.12.
+- Featured in Awesome-MCP-ZH, awesome-opensource-ai, awesome-mcp-lists & awesome-ai-coding-tools.
 
 📫 [2107644732@qq.com](mailto:2107644732@qq.com) · [Xenon](https://github.com/xianyu-sheng/Xenon) · [SmartBench](https://github.com/xianyu-sheng/SmartBench)
 
@@ -59,5 +60,6 @@ A runtime where *completion itself* is the thing under verification: an append-o
 
 - 通过边界探测发现并修复 **两个真实沙箱逃逸**。
 - 可作为 **MCP server** 运行；**4,700+ 条测试**（Python 3.10–3.12）。
+- 收录于 Awesome-MCP-ZH、awesome-opensource-ai、awesome-mcp-lists 与 awesome-ai-coding-tools。
 
 📫 [2107644732@qq.com](mailto:2107644732@qq.com) · [Xenon](https://github.com/xianyu-sheng/Xenon) · [SmartBench](https://github.com/xianyu-sheng/SmartBench)
