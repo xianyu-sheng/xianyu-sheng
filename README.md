@@ -24,12 +24,12 @@ Deterministic analyzers own the source facts; the LLM may only propose hypothese
 - **50/50** regression snapshots · **6/6** real-world reproductions · Go type evidence **40,650** items (grounding 22% → 81%).
 - Listed in Awesome Testing & Awesome AI Coding Tools.
 
-### Xenon — agent verification layer
+### [Xenon](https://github.com/xianyu-sheng/Xenon) — agent verification layer
 
-A runtime where *completion itself* is the thing under verification: an append-only, hash-chained ledger, and a finalizer that only commits claims bound to receipts.
+I built Xenon to check what a coding agent actually changed. It compares session logs with Git, records tool receipts in an append-only ledger and exposes the evidence through MCP.
 
+- **[Xenon Review in action](https://github.com/xianyu-sheng/Xenon/actions/runs/50469876464)** checked six declared paths against Git and MCP on Xenon’s own main branch. Path checks use no LLM. [CI](https://github.com/xianyu-sheng/Xenon/actions/workflows/ci.yml) tests behavior on Linux, Windows and macOS.
 - Found & fixed **two real sandbox escapes** via systematic boundary probing.
-- Runs as an **MCP server**; **4,700+ tests** across Python 3.10–3.12.
 - Featured in Awesome-MCP-ZH, awesome-opensource-ai, awesome-mcp-lists & awesome-ai-coding-tools.
 
 📫 [2107644732@qq.com](mailto:2107644732@qq.com) · [Xenon](https://github.com/xianyu-sheng/Xenon) · [SmartBench](https://github.com/xianyu-sheng/SmartBench)
@@ -54,12 +54,12 @@ A runtime where *completion itself* is the thing under verification: an append-o
 - **50/50** 回归快照 · **6/6** 真实复现 · Go 类型证据 **40,650** 项（grounding 22% → 81%）。
 - 收录于 Awesome Testing 与 Awesome AI Coding Tools。
 
-### Xenon — Agent 验证层
+### [Xenon](https://github.com/xianyu-sheng/Xenon) — Agent 验证层
 
-一个把「完成」本身当作被验证对象的运行时：append-only、hash-chain 账本，finalizer 只提交绑定到 receipt 的声明。
+我开发 Xenon，是为了核对编程 Agent 实际改了什么。它将会话日志与 Git 对照，把工具回执写入只追加账本，并通过 MCP 提供核验结果。
 
+- **[Xenon Review 实例](https://github.com/xianyu-sheng/Xenon/actions/runs/50469876464)** 在本项目主分支上对照 Git 和 MCP，核对了提交声明的 6 个文件路径。路径核验无需调用模型，行为测试由 [Linux、Windows 和 macOS 上的 CI](https://github.com/xianyu-sheng/Xenon/actions/workflows/ci.yml) 执行。
 - 通过边界探测发现并修复 **两个真实沙箱逃逸**。
-- 可作为 **MCP server** 运行；**4,700+ 条测试**（Python 3.10–3.12）。
 - 收录于 Awesome-MCP-ZH、awesome-opensource-ai、awesome-mcp-lists 与 awesome-ai-coding-tools。
 
 📫 [2107644732@qq.com](mailto:2107644732@qq.com) · [Xenon](https://github.com/xianyu-sheng/Xenon) · [SmartBench](https://github.com/xianyu-sheng/SmartBench)
